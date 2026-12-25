@@ -1,5 +1,6 @@
 NAME = hello
 
+SRC_C = $(NAME).c
 SRC_ASM = $(NAME).asm
 OBJ_ASM = $(NAME).o
 
@@ -10,3 +11,9 @@ $(OBJ_ASM): $(SRC_ASM)
 
 $(NAME): $(OBJ_ASM)
 	ld $^ -o $@
+
+c: $(SRC_C)
+	gcc $^ -o hello
+
+clean:
+	rm -f $(NAME) $(OBJ_ASM)
